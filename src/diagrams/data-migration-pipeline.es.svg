@@ -1,8 +1,8 @@
 <svg lang="es" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" role="img" aria-labelledby="t d" width="100%" preserveAspectRatio="xMidYMid meet">
 <title id="t">Pipeline de migración de datos</title><desc id="d">Las exportaciones de Excel heredadas se vuelven un JSON homogéneo y auditable; la base de datos se carga desde ese JSON tras un dry-run y QA, y luego se concilia contra el origen.</desc>
 <style>
-    :root{--dg-fg:#14120f;--dg-mut:#5d574c;--dg-accent:#e8572a;--dg-on-accent:#0e0e10}
-    @media (prefers-color-scheme:dark){:root{--dg-fg:#f4efe6;--dg-mut:#b8b0a0}}
+    :root{--dg-fg:#0b0f17;--dg-mut:#43546b;--dg-accent:#22d3ee;--dg-on-accent:#0b0f17}
+    @media (prefers-color-scheme:dark){:root{--dg-fg:#f4f8fc;--dg-mut:#9aa9bf}}
     .box{fill:none;stroke:var(--dg-fg);stroke-width:1.6}
     .key{fill:var(--dg-accent);stroke:var(--dg-accent)}
     .lab{font:700 18px 'Archivo','Helvetica Neue',Arial,sans-serif;fill:var(--dg-fg)}
