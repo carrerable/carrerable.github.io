@@ -9,7 +9,7 @@ const { id, lang, title, desc, source, date, head = [], rows = [], legend = [] }
   <p class="cd">{desc}</p>
   {legend.length > 1 && (
     <ul class="key">
-      {legend.map((k) => <li><i style={`background:${k.hot ? 'var(--c-coral)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'};${k.dashed ? 'border:1.5px dashed var(--fg);background:transparent' : ''}`}></i>{k.label}</li>)}
+      {legend.map((k) => <li><i style={`background:${k.hot ? 'var(--acc)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'};${k.dashed ? 'border:1.5px dashed var(--fg);background:transparent' : ''}`}></i>{k.label}</li>)}
     </ul>
   )}
   <slot />

@@ -41,7 +41,7 @@ const trows = chart.data.rounds.flatMap((r: any) => r.items.map((it: any) => [r.
             <g class="mark" tabindex="0" aria-label={r.tip}>
               <text x="0" y={r.ry + BAR_H / 2 + 4}>{r.it.label[lang]}</text>
               {r.track > 0 && <path d={barPath(LABEL, r.ry, r.track, BAR_H)} fill="var(--line)" />}
-              <path class="shape" d={barPath(LABEL, r.ry, r.w, BAR_H)} fill={r.it.hot ? 'var(--c-coral)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'} />
+              <path class="shape" d={barPath(LABEL, r.ry, r.w, BAR_H)} fill={r.it.hot ? 'var(--acc)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'} />
               <text class="big" x={LABEL + Math.max(r.track, r.w) + 8} y={r.ry + BAR_H / 2 + 5}>{r.txt}</text>
               <g class="tip"><rect x={tx} y={r.ry - 24} width={tw} height="20" rx="4" /><text x={tx + 8} y={r.ry - 10}>{r.tip}</text></g>
             </g>

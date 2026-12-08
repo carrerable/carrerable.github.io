@@ -79,7 +79,7 @@ const jsonLd = {
     </div>
   </Section>
 
-  <Section tone="coral" bg="dots" id="numbers">
+  <Section tone="accent" bg="dots" id="numbers">
     <SectionHeader index="02" eyebrow={lang === 'es' ? 'Métricas' : 'Metrics'} title={t['section.numbers']} em={t['numbers.em']} lead={t['numbers.lead']} />
     <div class="metrics">
       {band.map((m, i) => <MetricCard value={m.value} label={m.label} source={m.source} gain={m.gain} context={m.context} href={m.href} cta={m.cta} bars={'bars' in m ? [...m.bars] : undefined} delay={i} />)}
@@ -113,7 +113,7 @@ const jsonLd = {
     <Button href={`/${lang}/how-i-work/`} variant="ghost">{t['how.more']}</Button>
   </Section>
 
-  <Section tone="coral" id="contact">
+  <Section tone="accent" id="contact">
     <SectionHeader index="06" eyebrow={t['section.contact']} title={t['contact.title']} em={t['contact.em']} lead={t['contact.lead']} />
     <div class="row">
       <Button href={whatsapp(lang)}>WhatsApp</Button>

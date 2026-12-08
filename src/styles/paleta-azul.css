@@ -1,0 +1,52 @@
+/* Paleta azul de la marca (2026-12-08). Fuente canónica: Portafolio/site/src/styles/paleta-azul.css.
+   La copia de carrerable.com es idéntica byte a byte: no se edita allí. Verificar con scripts/verificar-diseno-compartido.mjs.
+   Contrastes medidos con scripts/verificar-paleta.mjs (4.5:1 texto, 3:1 elementos de interfaz). */
+:root {
+  --c-ink: #0b0f17;           /* fondo oscuro de la marca; texto sobre cian */
+  --c-ink-2: #131a26;         /* tarjetas sobre oscuro */
+  --c-paper: #f4f8fc;         /* fondo claro: blanco azulado */
+  --c-paper-2: #ffffff;       /* tarjetas sobre claro */
+  --c-accent: #22d3ee;        /* cian de la marca: relleno (texto encima: --c-ink) y texto sobre oscuro */
+  --c-accent-lit: #67e8f9;    /* cian claro: hover y foco sobre oscuro */
+  --c-accent-deep: #0a6a83;   /* cian oscuro: texto y líneas sobre claro (el cian puro da 1.69:1 sobre --c-paper) */
+  --c-blue: #5b8cff;          /* sustituye al violeta, sobre oscuro */
+  --c-blue-deep: #2d5bd6;     /* sustituye al violeta, sobre claro */
+  --c-ice: #cfe3ff;           /* sustituye a la lima: resalte claro, texto encima --c-ink */
+  --c-mut-dark: #9aa9bf;      /* texto secundario sobre oscuro */
+  --c-mut-light: #43546b;     /* texto secundario sobre claro */
+  --c-soft: #d5deea;          /* texto suave sobre oscuro (pies de imagen) */
+  --c-border-dark: #6b7d96;   /* borde de controles sobre oscuro */
+  --c-border-light: #6b7c93;  /* borde de controles sobre claro */
+  --c-on-accent-mut: #052630; /* texto secundario sobre --c-accent */
+}
+
+/* Contrato de los componentes compartidos (Header, Footer, BannerServicios): solo usan --az-* */
+:root,
+:root[data-tema='oscuro'] {
+  --az-bg: var(--c-ink);
+  --az-elev: var(--c-ink-2);
+  --az-texto: var(--c-paper);
+  --az-texto-2: var(--c-mut-dark);
+  --az-borde: rgba(244, 248, 252, 0.16);
+  --az-borde-fuerte: var(--c-border-dark);
+  --az-acento: var(--c-accent);
+  --az-acento-hover: var(--c-accent-lit);
+  --az-acento-texto: var(--c-accent);
+  --az-azul: var(--c-blue);
+  --az-on-acento: var(--c-ink);
+  --az-focus: var(--c-accent-lit);
+}
+:root[data-tema='claro'] {
+  --az-bg: var(--c-paper);
+  --az-elev: var(--c-paper-2);
+  --az-texto: var(--c-ink);
+  --az-texto-2: var(--c-mut-light);
+  --az-borde: rgba(11, 15, 23, 0.16);
+  --az-borde-fuerte: var(--c-border-light);
+  --az-acento: var(--c-accent);
+  --az-acento-hover: var(--c-accent-lit);
+  --az-acento-texto: var(--c-accent-deep);
+  --az-azul: var(--c-blue-deep);
+  --az-on-acento: var(--c-ink);
+  --az-focus: var(--c-accent-deep);
+}

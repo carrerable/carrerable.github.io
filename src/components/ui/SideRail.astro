@@ -2,7 +2,7 @@
 // Panel lateral fijo (sticky) para páginas con una columna de texto larga: "qué resuelve", índice de secciones
 // con resaltado y barra de progreso de lectura, una imagen y botones. En <1100px solo muestra el pitch, arriba.
 // Los estilos están en base.css (bloque "Panel lateral y diagramas animados"). Va dentro de un contenedor .with-rail.
-import type { Lang } from '../../i18n/ui';
+type Lang = 'en' | 'es';
 interface Props {
   lang: Lang;
   headings?: { depth: number; slug: string; text: string }[];

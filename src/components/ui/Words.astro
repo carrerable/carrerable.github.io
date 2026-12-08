@@ -1,6 +1,6 @@
 ---
 // Titular con revelado por palabras. Sin JS el texto se ve completo.
-// `em`: frase que se resalta (coral). `serif`: la frase resaltada va en cursiva serif.
+// `em`: frase que se resalta (acento). `serif`: la frase resaltada va en cursiva serif.
 interface Props { text: string; em?: string; tag?: string; class?: string; serif?: boolean }
 const { text, em, tag = 'span', class: cls = '', serif = false } = Astro.props;
 const parts: { t: string; em: boolean }[] = [];
@@ -15,7 +15,10 @@ if (em && text.includes(em)) {
 let i = 0;
 const words = parts.flatMap((p) => p.t.trim().split(/\s+/).map((w) => ({ w, em: p.em, i: i++ })));
 const Wrapper = tag as any;
+// aria-label solo es válido en encabezados; en p/span/div el texto completo va en un span oculto a la vista.
+const isHeading = /^h[1-6]$/.test(tag);
 ---
-<Wrapper class:list={['words', cls]} aria-label={text}>
+<Wrapper class:list={['words', cls]} aria-label={isHeading ? text : undefined}>
+  {!isHeading && <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{text}</span>}
   {words.map((x) => <><span class:list={['w', { em: x.em, serif: x.em && serif }]} aria-hidden="true"><span style={`--i:${x.i}`}>{x.w}</span></span>{' '}</>)}
 </Wrapper>

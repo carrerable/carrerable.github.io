@@ -1,18 +1,8 @@
-/* Design system tokens: paleta corta (carbón, crema, coral), tipografía de dos voces + mono,
-   espaciado, radios, sombras y motion. Los colores semánticos viven en "tonos" de sección. */
+/* Design system tokens: paleta azul de la marca, tipografía de dos voces + mono, espaciado, radios, sombras y motion.
+   La paleta cruda vive en paleta-azul.css (se importa ANTES que este archivo). Los colores semánticos viven en "tonos" de sección.
+   El tema es <html data-tema="oscuro|claro">. Copia idéntica en carrerable.com (src/styles/pf/tokens.css). */
 
 :root {
-  /* Paleta cruda (no cambia con el tema) */
-  --c-ink: #0e0e10;
-  --c-ink-2: #17171a;
-  --c-cream: #f4efe6;
-  --c-cream-2: #fbf8f2;
-  --c-coral: #e8572a;
-  --c-coral-lit: #f06e43;   /* coral para texto sobre carbón */
-  --c-coral-deep: #b53d18;  /* coral para texto sobre crema (AA) */
-  --c-violet: #8b6cf0;      /* acento secundario, escaso */
-  --c-lime: #c6f432;        /* acento secundario, escaso */
-
   /* Tipografía */
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
@@ -62,114 +52,95 @@
 }
 
 /* ---------- Tonos de superficie ----------
-   .s-base sigue el tema; .s-alt es su opuesto; .s-coral es el bloque de color.
-   .tone-* fija un tono (se usa en la página del design system). */
+   .s-base sigue el tema; .s-alt es su opuesto; .s-accent es el bloque de color (cian con tinta).
+   .tone-* fija un tono (se usa en la página del design system).
+   --acc es el acento para TEXTO y LÍNEAS (cian sobre oscuro, cian oscuro sobre claro); --acc-2 es el azul secundario.
+   El cian puro (--c-accent) solo se usa como relleno con --c-ink encima. */
 
 /* Claro por defecto (sin preferencia ni JS) */
-.s-base, .tone-cream,
-:root[data-theme="dark"] .s-alt {
-  --bg: var(--c-cream);
-  --fg: #14120f;
-  --mut: #5d574c;
-  --line: rgba(20, 18, 15, 0.16);
-  --acc: var(--c-coral-deep);
-  --card: var(--c-cream-2);
-  --card-fg: #14120f;
-  --card-mut: #5d574c;
-  --card-acc: var(--c-coral-deep);
-  --chip-bg: rgba(20, 18, 15, 0.08);
-  --chip-fg: #14120f;
-  --focus: var(--c-coral-deep);
-}
-
-.s-alt, .tone-dark,
-:root[data-theme="dark"] .s-base {
-  --bg: var(--c-ink);
-  --fg: var(--c-cream);
-  --mut: #a8a296;
-  --line: rgba(244, 239, 230, 0.16);
-  --acc: var(--c-coral-lit);
-  --card: var(--c-ink-2);
-  --card-fg: var(--c-cream);
-  --card-mut: #a8a296;
-  --card-acc: var(--c-coral-lit);
-  --chip-bg: rgba(244, 239, 230, 0.1);
-  --chip-fg: var(--c-cream);
-  --focus: var(--c-coral-lit);
-}
-
-:root[data-theme="dark"] .s-alt {
-  --bg: var(--c-cream);
-  --fg: #14120f;
-  --mut: #5d574c;
-  --line: rgba(20, 18, 15, 0.16);
-  --acc: var(--c-coral-deep);
-  --card: var(--c-cream-2);
-  --card-fg: #14120f;
-  --card-mut: #5d574c;
-  --card-acc: var(--c-coral-deep);
-  --chip-bg: rgba(20, 18, 15, 0.08);
-  --chip-fg: #14120f;
-  --focus: var(--c-coral-deep);
-}
-
-:root[data-theme="light"] .s-alt {
-  --bg: var(--c-ink);
-  --fg: var(--c-cream);
-  --mut: #a8a296;
-  --line: rgba(244, 239, 230, 0.16);
-  --acc: var(--c-coral-lit);
-  --card: var(--c-ink-2);
-  --card-fg: var(--c-cream);
-  --card-mut: #a8a296;
-  --card-acc: var(--c-coral-lit);
-  --chip-bg: rgba(244, 239, 230, 0.1);
-  --chip-fg: var(--c-cream);
-  --focus: var(--c-coral-lit);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .s-base {
-    --bg: var(--c-ink);
-    --fg: var(--c-cream);
-    --mut: #a8a296;
-    --line: rgba(244, 239, 230, 0.16);
-    --acc: var(--c-coral-lit);
-    --card: var(--c-ink-2);
-    --card-fg: var(--c-cream);
-    --card-mut: #a8a296;
-    --card-acc: var(--c-coral-lit);
-    --chip-bg: rgba(244, 239, 230, 0.1);
-    --chip-fg: var(--c-cream);
-    --focus: var(--c-coral-lit);
-  }
-  :root:not([data-theme]) .s-alt {
-    --bg: var(--c-cream);
-    --fg: #14120f;
-    --mut: #5d574c;
-    --line: rgba(20, 18, 15, 0.16);
-    --acc: var(--c-coral-deep);
-    --card: var(--c-cream-2);
-    --card-fg: #14120f;
-    --card-mut: #5d574c;
-    --card-acc: var(--c-coral-deep);
-    --chip-bg: rgba(20, 18, 15, 0.08);
-    --chip-fg: #14120f;
-    --focus: var(--c-coral-deep);
-  }
-}
-
-.s-coral, .tone-coral {
-  --bg: var(--c-coral);
+.s-base, .tone-light,
+:root[data-tema="oscuro"] .s-alt {
+  --bg: var(--c-paper);
   --fg: var(--c-ink);
-  --mut: #1a0a05;
-  --line: rgba(14, 14, 16, 0.3);
+  --mut: var(--c-mut-light);
+  --line: rgba(11, 15, 23, 0.16);
+  --acc: var(--c-accent-deep);
+  --acc-2: var(--c-blue-deep);
+  --card: var(--c-paper-2);
+  --card-fg: var(--c-ink);
+  --card-mut: var(--c-mut-light);
+  --card-acc: var(--c-accent-deep);
+  --chip-bg: rgba(11, 15, 23, 0.08);
+  --chip-fg: var(--c-ink);
+  --focus: var(--c-accent-deep);
+}
+
+/* Oscuro */
+.s-alt, .tone-dark,
+:root[data-tema="oscuro"] .s-base,
+:root[data-tema="claro"] .s-alt {
+  --bg: var(--c-ink);
+  --fg: var(--c-paper);
+  --mut: var(--c-mut-dark);
+  --line: rgba(244, 248, 252, 0.16);
+  --acc: var(--c-accent);
+  --acc-2: var(--c-blue);
+  --card: var(--c-ink-2);
+  --card-fg: var(--c-paper);
+  --card-mut: var(--c-mut-dark);
+  --card-acc: var(--c-accent);
+  --chip-bg: rgba(244, 248, 252, 0.1);
+  --chip-fg: var(--c-paper);
+  --focus: var(--c-accent-lit);
+}
+
+/* Sin atributo de tema (sin JS): sigue la preferencia del sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .s-base {
+    --bg: var(--c-ink);
+    --fg: var(--c-paper);
+    --mut: var(--c-mut-dark);
+    --line: rgba(244, 248, 252, 0.16);
+    --acc: var(--c-accent);
+    --acc-2: var(--c-blue);
+    --card: var(--c-ink-2);
+    --card-fg: var(--c-paper);
+    --card-mut: var(--c-mut-dark);
+    --card-acc: var(--c-accent);
+    --chip-bg: rgba(244, 248, 252, 0.1);
+    --chip-fg: var(--c-paper);
+    --focus: var(--c-accent-lit);
+  }
+  :root:not([data-tema]) .s-alt {
+    --bg: var(--c-paper);
+    --fg: var(--c-ink);
+    --mut: var(--c-mut-light);
+    --line: rgba(11, 15, 23, 0.16);
+    --acc: var(--c-accent-deep);
+    --acc-2: var(--c-blue-deep);
+    --card: var(--c-paper-2);
+    --card-fg: var(--c-ink);
+    --card-mut: var(--c-mut-light);
+    --card-acc: var(--c-accent-deep);
+    --chip-bg: rgba(11, 15, 23, 0.08);
+    --chip-fg: var(--c-ink);
+    --focus: var(--c-accent-deep);
+  }
+}
+
+/* Bloque de color: cian con tinta */
+.s-accent, .tone-accent {
+  --bg: var(--c-accent);
+  --fg: var(--c-ink);
+  --mut: var(--c-on-accent-mut);
+  --line: rgba(11, 15, 23, 0.3);
   --acc: var(--c-ink);
+  --acc-2: var(--c-ink);
   --card: var(--c-ink);
-  --card-fg: var(--c-cream);
-  --card-mut: #b9b3a7;
-  --card-acc: var(--c-coral-lit);
-  --chip-bg: rgba(14, 14, 16, 0.14);
+  --card-fg: var(--c-paper);
+  --card-mut: var(--c-mut-dark);
+  --card-acc: var(--c-accent);
+  --chip-bg: rgba(11, 15, 23, 0.14);
   --chip-fg: var(--c-ink);
   --focus: var(--c-ink);
 }

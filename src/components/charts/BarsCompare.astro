@@ -46,8 +46,8 @@ const trows = chart.data.panels.flatMap((p: any) => p.series.map((s: any) => [p.
             <g class="mark" tabindex="0" aria-label={r.tip}>
               <text x="0" y={r.ry + BAR_H / 2 + 4}>{r.s.label[lang]}</text>
               {r.w > 0
-                ? <path class="shape" d={barPath(LABEL, r.ry, r.w, BAR_H)} fill={r.s.hot ? 'var(--c-coral)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'} />
-                : <rect class="shape" x={LABEL} y={r.ry + 2} width="3" height={BAR_H - 4} fill="var(--c-coral)" />}
+                ? <path class="shape" d={barPath(LABEL, r.ry, r.w, BAR_H)} fill={r.s.hot ? 'var(--acc)' : 'color-mix(in srgb, var(--fg) 38%, transparent)'} />
+                : <rect class="shape" x={LABEL} y={r.ry + 2} width="3" height={BAR_H - 4} fill="var(--acc)" />}
               <text class="big" x={LABEL + Math.max(r.w, 3) + 8} y={r.ry + BAR_H / 2 + 5}>{r.txt}</text>
               <g class="tip"><rect x={tx} y={r.ry - 24} width={tw} height="20" rx="4" /><text x={tx + 8} y={r.ry - 10}>{r.tip}</text></g>
             </g>

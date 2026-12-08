@@ -14,7 +14,9 @@
     "preview": "astro preview",
     "test:smoke": "playwright test -c playwright.smoke.config.ts",
     "test:a11y": "playwright test -c playwright.a11y.config.ts",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "verificar:paleta": "node scripts/verificar-paleta.mjs",
+    "verificar:diseno": "node scripts/verificar-diseno-compartido.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

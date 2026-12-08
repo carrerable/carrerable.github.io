@@ -4,16 +4,16 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Tema: sigue a prefers-color-scheme y se recuerda en localStorage (con try/catch).
-function effectiveTheme(): 'light' | 'dark' {
-  const t = document.documentElement.dataset.theme;
-  if (t === 'light' || t === 'dark') return t;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function effectiveTheme(): 'claro' | 'oscuro' {
+  const t = document.documentElement.dataset.tema;
+  if (t === 'claro' || t === 'oscuro') return t;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
 }
 document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch { /* sin almacenamiento: el cambio dura la visita */ }
+    const next = effectiveTheme() === 'oscuro' ? 'claro' : 'oscuro';
+    document.documentElement.dataset.tema = next;
+    try { localStorage.setItem('tema', next); } catch { /* sin almacenamiento: el cambio dura la visita */ }
   });
 });
 
@@ -52,3 +52,13 @@ if (!('IntersectionObserver' in window)) {
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   targets.forEach((t) => io.observe(t));
 }
+
+// Regiones con scroll horizontal (diagramas y tablas): alcanzables con teclado.
+function focusableScrollers() {
+  document.querySelectorAll<HTMLElement>('.dg-scroll, .tablewrap, table').forEach((el) => {
+    if (el.scrollWidth > el.clientWidth) el.setAttribute('tabindex', '0');
+    else el.removeAttribute('tabindex');
+  });
+}
+focusableScrollers();
+addEventListener('resize', focusableScrollers);

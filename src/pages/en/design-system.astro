@@ -12,15 +12,16 @@ import ThemeToggle from '../../components/ui/ThemeToggle.astro';
 import Words from '../../components/ui/Words.astro';
 
 const colors = [
-  ['--c-ink', '#0e0e10', 'Carbón'],
-  ['--c-ink-2', '#17171a', 'Carbón 2 (tarjetas)'],
-  ['--c-cream', '#f4efe6', 'Crema'],
-  ['--c-cream-2', '#fbf8f2', 'Crema 2 (tarjetas)'],
-  ['--c-coral', '#e8572a', 'Coral (acento principal)'],
-  ['--c-coral-lit', '#f06e43', 'Coral para texto sobre carbón'],
-  ['--c-coral-deep', '#b53d18', 'Coral para texto sobre crema'],
-  ['--c-violet', '#8b6cf0', 'Violeta (secundario, escaso)'],
-  ['--c-lime', '#c6f432', 'Lima (secundario, escaso)'],
+  ['--c-ink', '#0b0f17', 'Tinta (fondo oscuro)'],
+  ['--c-ink-2', '#131a26', 'Tinta 2 (tarjetas)'],
+  ['--c-paper', '#f4f8fc', 'Papel (fondo claro)'],
+  ['--c-paper-2', '#ffffff', 'Papel 2 (tarjetas)'],
+  ['--c-accent', '#22d3ee', 'Cian (acento principal)'],
+  ['--c-accent-lit', '#67e8f9', 'Cian claro (hover, foco sobre oscuro)'],
+  ['--c-accent-deep', '#0a6a83', 'Cian oscuro (texto sobre claro)'],
+  ['--c-blue', '#5b8cff', 'Azul (secundario, sobre oscuro)'],
+  ['--c-blue-deep', '#2d5bd6', 'Azul oscuro (secundario, sobre claro)'],
+  ['--c-ice', '#cfe3ff', 'Hielo (resalte, escaso)'],
 ];
 const text = [
   ['--t-xs', '0.75rem'], ['--t-sm', '0.875rem'], ['--t-md', '1rem'], ['--t-lg', '1.25rem'],
@@ -36,14 +37,14 @@ const motion = ['--dur-fast 150 ms (hover de botones, enlaces)', '--dur 250 ms (
   </Section>
 
   <Section tone="alt">
-    <SectionHeader index="01" eyebrow="Tokens" title="Color" lead="Short, fixed palette. Surfaces: base follows the theme, alt is its opposite, coral is the block of color." />
+    <SectionHeader index="01" eyebrow="Tokens" title="Color" lead="Short, fixed palette. Surfaces: base follows the theme, alt is its opposite, accent is the block of color." />
     <div class="swatches">
-      {colors.map(([v, hex, name]) => <div class="swatch" style={`background: var(${v}); color: ${['--c-ink', '--c-ink-2', '--c-coral-deep', '--c-violet'].includes(v) ? '#f4efe6' : '#0e0e10'}`}><b>{name}</b><span>{v} · {hex}</span></div>)}
+      {colors.map(([v, hex, name]) => <div class="swatch" style={`background: var(${v}); color: ${['--c-ink', '--c-ink-2', '--c-accent-deep', '--c-blue-deep'].includes(v) ? 'var(--c-paper)' : 'var(--c-ink)'}`}><b>{name}</b><span>{v} · {hex}</span></div>)}
     </div>
     <div class="grid" style="margin-top: var(--s-6)">
-      <div class="tone-dark" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-dark</p><p>Text on carbón.</p><p class="mut">Muted text.</p><a href="#">Accent link</a></div>
-      <div class="tone-cream" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-cream</p><p>Text on crema.</p><p class="mut">Muted text.</p><a href="#">Accent link</a></div>
-      <div class="tone-coral" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-coral</p><p>Text on coral (always carbón).</p><p class="mut">Muted text.</p></div>
+      <div class="tone-dark" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-dark</p><p>Text on tinta.</p><p class="mut">Muted text.</p><a href="#">Accent link</a></div>
+      <div class="tone-light" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-light</p><p>Text on papel.</p><p class="mut">Muted text.</p><a href="#">Accent link</a></div>
+      <div class="tone-accent" style="padding: var(--s-5); background: var(--bg); color: var(--fg); border-radius: var(--r-m)"><p class="mono">tone-accent</p><p>Text on accent (always tinta).</p><p class="mut">Muted text.</p></div>
     </div>
   </Section>
 
@@ -59,7 +60,7 @@ const motion = ['--dur-fast 150 ms (hover de botones, enlaces)', '--dur 250 ms (
       </div>
       <div>
         <p class="mono mut">Spacing</p>
-        {space.map((s) => { const [v, val] = s.split(' '); return <div class="row" style="margin-bottom: 6px"><span style={`display:block; height: 10px; width: var(${v}); background: var(--c-coral)`}></span><span class="mono mut">{v} {val}</span></div>; })}
+        {space.map((s) => { const [v, val] = s.split(' '); return <div class="row" style="margin-bottom: 6px"><span style={`display:block; height: 10px; width: var(${v}); background: var(--c-accent)`}></span><span class="mono mut">{v} {val}</span></div>; })}
         <p class="mono mut" style="margin-top: var(--s-5)">Radii</p>
         <div class="row">
           <span style="display:block; width: 4rem; height: 4rem; background: var(--chip-bg); border-radius: var(--r-s)" title="--r-s"></span>
@@ -83,9 +84,9 @@ const motion = ['--dur-fast 150 ms (hover de botones, enlaces)', '--dur 250 ms (
     <SectionHeader index="03" eyebrow="Components" title="Buttons, chips, cards" />
     <div class="stack">
       <div class="row"><Button href="#">Primary</Button><Button href="#" variant="ghost">Ghost</Button><Button variant="ghost" arrow={false}>No arrow</Button></div>
-      <div class="chips"><Chip>Default</Chip><Chip tone="accent">Accent</Chip><Chip tone="violet">Violet</Chip><Chip tone="lime">Lime</Chip></div>
+      <div class="chips"><Chip>Default</Chip><Chip tone="accent">Accent</Chip><Chip tone="blue">Blue</Chip><Chip tone="ice">Ice</Chip></div>
       <div class="grid">
-        <Card title="Card with link" href="#" index="01"><p>Hover: elevation and a coral border (250 ms).</p></Card>
+        <Card title="Card with link" href="#" index="01"><p>Hover: elevation and an accent border (250 ms).</p></Card>
         <Card title="Plain card" index="02"><p>Cards sit on the surface tone they are placed in.</p></Card>
       </div>
     </div>
@@ -99,7 +100,7 @@ const motion = ['--dur-fast 150 ms (hover de botones, enlaces)', '--dur 250 ms (
     <p class="mono mut" style="margin-top: var(--s-4)">Backgrounds: grid (this section) and dots (previous section) via the Background component.</p>
   </Section>
 
-  <Section tone="coral">
+  <Section tone="accent">
     <SectionHeader index="05" eyebrow="Components" title="Metric cards" em="Metric" lead="Counter, progress ring and mini bars." />
     <div class="metrics">
       <MetricCard value="+8,339" label="Counter with ring" source="Source line" ring={1} accent />

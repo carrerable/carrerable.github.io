@@ -43,7 +43,7 @@ const awards = cv.awards.filter((a: any) => a.cv);
     </Frame>
   </Section>
 
-  <Section tone="coral" bg="dots" id="metrics">
+  <Section tone="accent" bg="dots" id="metrics">
     <SectionHeader index="01" eyebrow={lang === 'es' ? 'Métricas' : 'Metrics'} title={t['cv.metrics']} em={lang === 'es' ? 'fuente' : 'sources'} />
     <Metrics metrics={cv.metrics} lang={lang} />
   </Section>

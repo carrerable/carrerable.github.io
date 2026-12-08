@@ -64,7 +64,7 @@ const legend = [
         {b.rows.map((r: any) => {
           const tw = textW(r.label);
           const tx = Math.max(4, Math.min(r.x0, W - tw - 4));
-          const fill = r.e.kind === 'project' ? 'var(--c-coral)' : 'color-mix(in srgb, var(--fg) 38%, transparent)';
+          const fill = r.e.kind === 'project' ? 'var(--acc)' : 'color-mix(in srgb, var(--fg) 38%, transparent)';
           return (
             <g class="mark" tabindex="0" aria-label={r.label}>
               <text x="0" y={r.y + BAR_H / 2 + 4}>{r.e.short[lang]}</text>

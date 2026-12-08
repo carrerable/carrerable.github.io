@@ -37,14 +37,10 @@ const { Content, headings } = await render(entry);
       <SideRail lang={lang} headings={headings} />
     </div>
   </Section>
-  <Section tone="coral" tight>
+  <Section tone="accent" tight>
     <a class="mono" style="color: var(--c-ink)" href={`/${lang}/notes/`}>← {t['notes.back']}</a>
   </Section>
 </Base>
-<style is:global>
-  .prose pre.astro-code { background-color: #0d1117 !important; }
-  .prose pre.astro-code span[style*="#6A737D"] { color: #9aa4af !important; }
-</style>
 <script>
   document.querySelectorAll<HTMLInputElement>('.prose .task-list-item > input[type="checkbox"]').forEach((box) => {
     const text = (box.parentElement?.textContent ?? '').trim().replace(/\s+/g, ' ');
