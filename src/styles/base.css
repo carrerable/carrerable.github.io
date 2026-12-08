@@ -250,11 +250,11 @@ em.hl, .hl { font-style: normal; color: var(--acc); }
 .prose .tablewrap, .tablewrap { overflow-x: auto; max-width: 100%; }
 .prose table, .dt { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--t-sm); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
 .prose-wide { max-width: none; }
-.prose table { display: block; overflow-x: auto; }
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }
 .prose th, .prose td, .dt th, .dt td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
 .prose th:last-child, .prose td:last-child, .dt th:last-child, .dt td:last-child { border-right: 0; }
 .prose tr:last-child td, .dt tr:last-child td { border-bottom: 0; }
-.prose thead th, .dt thead th { background: var(--fg); color: var(--bg); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.prose thead th, .dt thead th { background: var(--chip-bg); color: var(--fg); border-bottom: 2px solid var(--acc); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
 .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--fg) 4%, transparent); }
 .prose tbody td:first-child { font-weight: 600; color: var(--fg); min-width: 11rem; }
 .prose-wide table { display: table; }
@@ -332,6 +332,7 @@ html.js .skill-chip:hover .rel, html.js .skill-chip:focus-within .rel { position
 .pcard .status { margin-top: auto; color: var(--card-mut); }
 
 .ph1 { font-size: clamp(2.2rem, 1rem + 5.2vw, 5rem); line-height: 0.95; }
+@media (max-width: 640px) { .ph1 { font-size: min(clamp(2.2rem, 1rem + 5.2vw, 5rem), 7.8vw); } }
 .cv-head, .project-head { padding-block: clamp(2rem, 5vw, 4rem); }
 .prose h1 { font-size: clamp(2.4rem, 1.2rem + 5vw, 4.6rem); margin-bottom: var(--s-6); }
 
