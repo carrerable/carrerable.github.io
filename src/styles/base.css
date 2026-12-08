@@ -35,7 +35,7 @@ em.hl, .hl { font-style: normal; color: var(--acc); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Secciones */
-.section { position: relative; isolation: isolate; background: var(--bg); color: var(--fg); padding-block: clamp(3.5rem, 8vw, 7rem); overflow: hidden; }
+.section { position: relative; isolation: isolate; background: var(--bg); color: var(--fg); padding-block: clamp(3.5rem, 8vw, 7rem); overflow: clip; }
 .section > .wrap { position: relative; z-index: 1; }
 .section.tight { padding-block: clamp(2rem, 4vw, 3.5rem); }
 
